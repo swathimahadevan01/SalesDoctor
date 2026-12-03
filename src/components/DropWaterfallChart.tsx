@@ -7,16 +7,16 @@ interface DropWaterfallChartProps {
 function fmtCompactMoney(n: number): string {
   const abs = Math.abs(n);
   const sign = n < 0 ? "-" : n > 0 ? "+" : "";
-  if (abs >= 1_000_000) return `${sign}$${(abs / 1_000_000).toFixed(2)}M`;
-  if (abs >= 1_000) return `${sign}$${(abs / 1_000).toFixed(1)}K`;
-  return `${sign}$${abs.toFixed(0)}`;
+  if (abs >= 1_000_000) return `${sign}₹${(abs / 1_000_000).toFixed(2)}M`;
+  if (abs >= 1_000) return `${sign}₹${(abs / 1_000).toFixed(1)}K`;
+  return `${sign}₹${abs.toFixed(0)}`;
 }
 
 function fmtAbsoluteMoney(n: number): string {
   const abs = Math.abs(n);
-  if (abs >= 1_000_000) return `$${(abs / 1_000_000).toFixed(2)}M`;
-  if (abs >= 1_000) return `$${(abs / 1_000).toFixed(1)}K`;
-  return `$${abs.toFixed(0)}`;
+  if (abs >= 1_000_000) return `₹${(abs / 1_000_000).toFixed(2)}M`;
+  if (abs >= 1_000) return `₹${(abs / 1_000).toFixed(1)}K`;
+  return `₹${abs.toFixed(0)}`;
 }
 
 export function DropWaterfallChart({ diagnostics }: DropWaterfallChartProps) {
@@ -49,7 +49,7 @@ export function DropWaterfallChart({ diagnostics }: DropWaterfallChartProps) {
             Revenue Drop Bridge
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Exact dollar attribution from {diagnostics.baselineLabel} to{" "}
+            Exact rupee attribution from {diagnostics.baselineLabel} to{" "}
             {diagnostics.targetLabel} by top SKU drivers
           </p>
         </div>

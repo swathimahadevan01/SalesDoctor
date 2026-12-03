@@ -11,11 +11,11 @@ type SortMode = "delta_asc" | "share_desc" | "baseline_desc";
 
 function fmtMoney(n: number): string {
   const abs = Math.abs(n);
-  const formatted = abs.toLocaleString("en-US", {
+  const formatted = abs.toLocaleString("en-IN", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   });
-  return n < 0 ? `-$${formatted}` : `$${formatted}`;
+  return n < 0 ? `-₹${formatted}` : `₹${formatted}`;
 }
 
 export function AttributionTables({ diagnostics }: AttributionTablesProps) {
@@ -66,7 +66,7 @@ export function AttributionTables({ diagnostics }: AttributionTablesProps) {
             Drop Breakdown Ledger
           </h3>
           <p className="text-xs text-slate-500 mt-0.5">
-            Exact dollar variance, unit shift, and contribution to total drop ({diagnostics.baselineLabel} vs {diagnostics.targetLabel})
+            Exact rupee variance, unit shift, and contribution to total drop ({diagnostics.baselineLabel} vs {diagnostics.targetLabel})
           </p>
         </div>
 
@@ -142,7 +142,7 @@ export function AttributionTables({ diagnostics }: AttributionTablesProps) {
                 <th className="py-2.5 px-4">Region</th>
                 <th className="py-2.5 px-4 text-right">{diagnostics.baselineLabel}</th>
                 <th className="py-2.5 px-4 text-right">{diagnostics.targetLabel}</th>
-                <th className="py-2.5 px-4 text-right">Dollar Delta</th>
+                <th className="py-2.5 px-4 text-right">Revenue Delta</th>
                 <th className="py-2.5 px-4 text-right">Units Delta</th>
                 <th className="py-2.5 px-5 text-right">Share of Drop</th>
               </tr>
@@ -226,7 +226,7 @@ export function AttributionTables({ diagnostics }: AttributionTablesProps) {
                 </th>
                 <th className="py-2.5 px-4 text-right">{diagnostics.baselineLabel}</th>
                 <th className="py-2.5 px-4 text-right">{diagnostics.targetLabel}</th>
-                <th className="py-2.5 px-4 text-right">Dollar Delta</th>
+                <th className="py-2.5 px-4 text-right">Revenue Delta</th>
                 <th className="py-2.5 px-4 text-right">Units Delta</th>
                 <th className="py-2.5 px-4 text-right">Avg Price Shift</th>
                 <th className="py-2.5 px-5 text-right">Share of Drop</th>

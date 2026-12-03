@@ -183,8 +183,8 @@ export function SqlExplorerView({
                           >
                             {isNum
                               ? col.includes("revenue") || col.includes("price")
-                                ? `$${val.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
-                                : val.toLocaleString("en-US")
+                                ? `₹${val.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+                                : val.toLocaleString("en-IN")
                               : String(val ?? "")}
                           </td>
                         );

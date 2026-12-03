@@ -238,7 +238,7 @@ export function DataHygieneView({
                     <td className="py-1.5 px-4 text-slate-900">{dup.product}</td>
                     <td className="py-1.5 px-4 text-slate-600">{dup.region}</td>
                     <td className="py-1.5 px-5 text-right font-mono tabular-nums text-amber-700">
-                      ${dup.revenue.toLocaleString("en-US", { minimumFractionDigits: 2 })}
+                      ₹{dup.revenue.toLocaleString("en-IN", { minimumFractionDigits: 2 })}
                     </td>
                   </tr>
                 ))}

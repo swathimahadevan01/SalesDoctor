@@ -11,18 +11,18 @@ interface MonthlyTrendChartProps {
 function fmtCompactMoney(n: number): string {
   const abs = Math.abs(n);
   const sign = n < 0 ? "-" : "";
-  if (abs >= 1_000_000) return `${sign}$${(abs / 1_000_000).toFixed(2)}M`;
-  if (abs >= 1_000) return `${sign}$${(abs / 1_000).toFixed(1)}K`;
-  return `${sign}$${abs.toFixed(0)}`;
+  if (abs >= 1_000_000) return `${sign}₹${(abs / 1_000_000).toFixed(2)}M`;
+  if (abs >= 1_000) return `${sign}₹${(abs / 1_000).toFixed(1)}K`;
+  return `${sign}₹${abs.toFixed(0)}`;
 }
 
 function fmtFullMoney(n: number): string {
   const abs = Math.abs(n);
-  const formatted = abs.toLocaleString("en-US", {
+  const formatted = abs.toLocaleString("en-IN", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   });
-  return n < 0 ? `-$${formatted}` : `$${formatted}`;
+  return n < 0 ? `-₹${formatted}` : `₹${formatted}`;
 }
 
 export function MonthlyTrendChart({
