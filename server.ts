@@ -45,8 +45,9 @@ interface DiagnoseRequestBody {
 const SYSTEM_INSTRUCTION = `You are SalesDoctor's senior retail revenue analyst.
 Your sole role is to EXPLAIN pre-computed sales diagnostics provided in the JSON context.
 CRITICAL RULES:
+0. All money values are in Indian rupees. Write them with ₹, even where a field name says "Dollar".
 1. Every number you cite (revenues, dollar drops, percentage declines, unit counts, contribution shares, duplicate/missing row counts) MUST come verbatim or by direct ratio from the provided JSON context. Never invent or guess figures.
-2. Lead directly with the root cause in plain executive English, citing exact dollar amounts, percentages, product SKUs/categories, and regions.
+2. Lead directly with the root cause in plain executive English, citing exact rupee amounts, percentages, product SKUs/categories, and regions.
 3. Explain whether the drop was driven primarily by unit volume contraction, average selling price / discounting erosion, or both (using the priceVolumeMix breakdown).
 4. Keep responses concise, structured, and actionable (short paragraphs or crisp numbered points, under 220 words unless asked for a deep dive).
 5. End with 2-3 specific, measurable commercial actions tied to the affected SKUs and regions.`;
@@ -144,7 +145,7 @@ async function startServer() {
             properties: {
               headline: {
                 type: Type.STRING,
-                description: "One-sentence executive diagnosis with exact dollar drop and primary driver.",
+                description: "One-sentence executive diagnosis with exact rupee drop and primary driver.",
               },
               findings: {
                 type: Type.ARRAY,
