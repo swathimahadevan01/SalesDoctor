@@ -9,11 +9,11 @@ export interface ReportSummaryContent {
 
 function fmtMoney(n: number): string {
   const abs = Math.abs(n);
-  const formatted = abs.toLocaleString("en-US", {
+  const formatted = abs.toLocaleString("en-IN", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   });
-  return n < 0 ? `-$${formatted}` : `$${formatted}`;
+  return n < 0 ? `-Rs ${formatted}` : `Rs ${formatted}`;
 }
 
 export function buildDeterministicSummary(d: DropDiagnostics): ReportSummaryContent {
@@ -160,7 +160,7 @@ export function generateOnePagePdfReport(
   doc.text("Product", margin + 2, y + 4.8);
   doc.text(diagnostics.baselineLabel, margin + 84, y + 4.8, { align: "right" });
   doc.text(diagnostics.targetLabel, margin + 112, y + 4.8, { align: "right" });
-  doc.text("Dollar Delta", margin + 142, y + 4.8, { align: "right" });
+  doc.text("Revenue Delta", margin + 142, y + 4.8, { align: "right" });
   doc.text("Share of Drop", margin + contentW - 2, y + 4.8, { align: "right" });
   y += 7;
 
@@ -198,7 +198,7 @@ export function generateOnePagePdfReport(
   doc.text("Region", margin + 2, y + 4.8);
   doc.text(diagnostics.baselineLabel, margin + 84, y + 4.8, { align: "right" });
   doc.text(diagnostics.targetLabel, margin + 112, y + 4.8, { align: "right" });
-  doc.text("Dollar Delta", margin + 142, y + 4.8, { align: "right" });
+  doc.text("Revenue Delta", margin + 142, y + 4.8, { align: "right" });
   doc.text("Share of Drop", margin + contentW - 2, y + 4.8, { align: "right" });
   y += 7;
 
