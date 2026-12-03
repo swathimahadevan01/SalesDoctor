@@ -1,0 +1,6 @@
+{
+  "name": "SalesDoctor",
+  "description": "Retail sales drop diagnostic workbench with automated data cleaning, deterministic drop attribution, SQL inspection, AI root-cause explanations, and one-page PDF reporting.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
