@@ -40,11 +40,11 @@ type ActiveTab = "overview" | "analyst" | "hygiene" | "sql";
 
 function fmtMoney(n: number): string {
   const abs = Math.abs(n);
-  const formatted = abs.toLocaleString("en-US", {
+  const formatted = abs.toLocaleString("en-IN", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 0,
   });
-  return n < 0 ? `-$${formatted}` : `$${formatted}`;
+  return n < 0 ? `-₹${formatted}` : `₹${formatted}`;
 }
 
 export default function App() {
