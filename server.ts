@@ -55,6 +55,17 @@ CRITICAL RULES:
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: "2mb" }));
+    let aiCalls: number[] = [];
+  app.use("/api", (_req: Request, res: Response, next: () => void) => {
+    const now = Date.now();
+    aiCalls = aiCalls.filter((t) => now - t < 10 * 60 * 1000);
+    if (aiCalls.length >= 20) {
+      res.status(429).json({ error: "Too many AI requests. Please try again in a few minutes." });
+      return;
+    }
+    aiCalls.push(now);
+    next();
+  });
 
   app.post("/api/diagnose", async (req: Request, res: Response) => {
     try {
