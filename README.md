@@ -2,6 +2,10 @@
 
 A web app that helps explain why retail sales dropped.
 
+**Live Demo:** https://salesdoctor.onrender.com
+
+*The free server may take about a minute to wake up.*
+
 ## Features
 - Upload CSV or Excel sales files
 - Data cleaning with a report on duplicate, missing and invalid rows
