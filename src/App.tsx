@@ -332,7 +332,7 @@ export default function App() {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Upload className="w-3.5 h-3.5" />
-              <span>Upload CSV / Excel</span>
+              <span className="hidden sm:inline">Upload CSV / Excel</span><span className="sm:hidden">Upload</span>
             </button>
 
             <button
@@ -342,7 +342,7 @@ export default function App() {
               className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <FileDown className="w-3.5 h-3.5" />
-              <span>{exportingPdf ? "Generating PDF..." : "Export PDF Report"}</span>
+              <span className="hidden sm:inline">{exportingPdf ? "Generating PDF..." : "Export PDF Report"}</span><span className="sm:hidden">{exportingPdf ? "..." : "PDF"}</span>
             </button>
           </div>
         </header>
