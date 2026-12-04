@@ -157,11 +157,9 @@ export function formatMonthLabel(monthKey: string): string {
 
 export async function parseSpreadsheetFile(file: File): Promise<RawDataset> {
   const buffer = await file.arrayBuffer();
-  const workbook = XLSX.read(buffer, {
-    type: "array",
-    cellDates: true,
-    raw: file.name.toLowerCase().endsWith(".csv"),
-  });
+  const workbook = file.name.toLowerCase().endsWith(".csv")
+    ? XLSX.read(await file.text(), { type: "string", raw: true })
+    : XLSX.read(buffer, { type: "array", cellDates: true });
   const firstSheet = workbook.SheetNames[0];
   if (!firstSheet) {
     throw new Error("The uploaded file contains no readable sheets.");
