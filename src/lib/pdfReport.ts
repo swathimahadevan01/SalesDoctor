@@ -57,6 +57,8 @@ export function generateOnePagePdfReport(
   hygiene: DataHygieneReport,
   summary: ReportSummaryContent
 ): void {
+  const rs = (t: string) => t.replace(/₹/g, "Rs ");
+  summary = { headline: rs(summary.headline), findings: summary.findings.map(rs), actions: summary.actions.map(rs) };
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
   const pageW = doc.internal.pageSize.getWidth();
   const margin = 16;
