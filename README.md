@@ -6,6 +6,10 @@ A web app that helps explain why retail sales dropped.
 
 *The free server may take about a minute to wake up.*
 
+## Screenshots
+<img src="dashboard.jpg" width="300" alt="SalesDoctor dashboard">
+<img src="ai-analyst.jpg" width="300" alt="AI Analyst answer">
+
 ## Features
 - Upload CSV or Excel sales files
 - Data cleaning with a report on duplicate, missing and invalid rows
