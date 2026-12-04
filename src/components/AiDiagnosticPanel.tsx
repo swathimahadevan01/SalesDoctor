@@ -231,7 +231,7 @@ export function AiDiagnosticPanel({ diagnostics, hygiene }: AiDiagnosticPanelPro
                       : "bg-slate-50 border border-slate-200 text-slate-800"
                   }`}
                 >
-                  <div className="whitespace-pre-wrap">{msg.text}</div>
+                  <div className="whitespace-pre-wrap">{msg.text.replace(/\*\*/g, "").replace(/^\s*\* /gm, "• ")}</div>
                   {msg.role === "model" && (
                     <div className="mt-2 pt-2 border-t border-slate-200/70 flex justify-end">
                       <button
